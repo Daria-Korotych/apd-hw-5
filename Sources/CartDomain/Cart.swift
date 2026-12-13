@@ -19,9 +19,7 @@ public struct Cart {
     public init() {}
     public mutating func add(_ product: Product) throws {
         if let index = lines.firstIndex(where: { $0.product.id == product.id }) {
-            let (next, overflow) = lines[index].quantity.addingReportingOverflow(1)
-            if overflow { throw CartError.overflow }
-            lines[index] = CartLine(product: lines[index].product, quantity: next)
+            lines[index] = CartLine(product: lines[index].product, quantity: lines[index].quantity + 1)
         } else {
             lines.append(CartLine(product: product, quantity: 1))
         }
