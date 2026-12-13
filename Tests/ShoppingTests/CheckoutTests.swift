@@ -9,6 +9,7 @@ private enum Fixture {
     static let discountedTotal = 200
     static let noDiscount = 0
     static let fullDiscount = subtotal
+    static let fullDiscountTotal = 0
     static let excessiveDiscount = subtotal + 1
     static let negativeDiscount = -1
     static let smallestPositiveDiscount = 1
@@ -54,7 +55,7 @@ final class CheckoutTests: XCTestCase {
     func testZeroAndFullDiscount() throws {
         let cart = try Fixture.appleCart()
         XCTAssertEqual(try checkoutTotal(cart: cart, strategy: RecordingStrategy(discount: Fixture.noDiscount)), Fixture.subtotal)
-        XCTAssertEqual(try checkoutTotal(cart: cart, strategy: RecordingStrategy(discount: Fixture.fullDiscount)), 0)
+        XCTAssertEqual(try checkoutTotal(cart: cart, strategy: RecordingStrategy(discount: Fixture.fullDiscount)), Fixture.fullDiscountTotal)
     }
 
     func testInvalidDiscountsThrow() throws {

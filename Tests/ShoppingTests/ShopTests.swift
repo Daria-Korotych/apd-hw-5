@@ -1,7 +1,7 @@
 import XCTest
 import CartDomain
 import CatalogData
-@testable import ShoppingApp
+import ShoppingApp
 
 private enum Fixture {
     static let apple = Product(id: "apple", name: "Apple", priceCents: 125)
@@ -37,9 +37,9 @@ final class ShopTests: XCTestCase {
     }
 
     private func loadedShop(_ products: [Product]) -> (Shop, StubSource) {
-        let pair = makeShop(.success(products))
-        pair.0.reload()
-        return pair
+        let (shop, source) = makeShop(.success(products))
+        shop.reload()
+        return (shop, source)
     }
 
     func testInitialStateIsIdleWithEmptyCart() {

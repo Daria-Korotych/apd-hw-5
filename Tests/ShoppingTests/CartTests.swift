@@ -98,7 +98,7 @@ final class CartTests: XCTestCase {
         var cart = Cart()
         try cart.add(Fixture.whitespaceName)
         try cart.add(Fixture.freebie)
-        XCTAssertEqual(cart.lines.count, Fixture.twice)
+        XCTAssertEqual(cart.lines, [CartLine(product: Fixture.whitespaceName, quantity: 1), CartLine(product: Fixture.freebie, quantity: 1)])
     }
 
     func testSubtotalOverflowThrows() throws {
