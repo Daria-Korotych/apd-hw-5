@@ -19,5 +19,5 @@ Claude Code was the only AI tool.
   - Rejected: committing the raw `swift package dump-package` output, because it has my local folder path. `artifacts/target-dependencies.json` keeps only the dependency list.
   - I did not let the agent push or open the PR alone.
 - Local tests: 2026-12-13, Swift 6.4.2, commit `7bff4b5`, `swift test` → `Executed 36 tests, with 0 failures` and `Executed 2 tests, with 0 failures` (`artifacts/swift-test-output.txt`). `swift build -c release --build-tests` → `Build complete!`.
-- CI: _filled in after the PR run._
+- CI: 2026-12-13, `macos-15`, commit `5718684`, `swift test` → `Executed 38 tests, with 0 failures`. PR run: https://github.com/Daria-Korotych/apd-hw-5/actions/runs/49046618149, push run: https://github.com/Daria-Korotych/apd-hw-5/actions/runs/49046613910. The failed run on the first template commit is the starter, which does not build by design.
 - Risks: the quantity overflow check has no test, because it needs about `Int.max` adds. My Swift is newer than the CI one, so CI is the real check.
