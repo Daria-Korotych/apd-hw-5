@@ -50,4 +50,9 @@ public struct Cart {
 }
 public protocol DiscountStrategy { func discountCents(for subtotalCents: Int) -> Int }
 public enum CheckoutError: Error, Equatable { case invalidDiscount }
-public func checkoutTotal(cart: Cart, strategy: any DiscountStrategy) throws -> Int { 0 }
+public func checkoutTotal(cart: Cart, strategy: any DiscountStrategy) throws -> Int {
+    let subtotal = try cart.subtotalCents()
+    let discount = strategy.discountCents(for: subtotal)
+    guard discount >= 0, discount <= subtotal else { throw CheckoutError.invalidDiscount }
+    return subtotal - discount
+}
