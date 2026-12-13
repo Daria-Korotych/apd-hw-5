@@ -1,0 +1,43 @@
+[
+  {
+    "name": "CartDomain",
+    "dependencies": []
+  },
+  {
+    "name": "CatalogData",
+    "dependencies": [
+      "CartDomain"
+    ]
+  },
+  {
+    "name": "ShoppingApp",
+    "dependencies": [
+      "CartDomain",
+      "CatalogData"
+    ]
+  },
+  {
+    "name": "ShopDemo",
+    "dependencies": [
+      "ShoppingApp",
+      "CartDomain",
+      "CatalogData"
+    ]
+  },
+  {
+    "name": "ArchitectureTests",
+    "dependencies": [
+      "CartDomain",
+      "CatalogData",
+      "ShoppingApp"
+    ]
+  },
+  {
+    "name": "ShoppingTests",
+    "dependencies": [
+      "CartDomain",
+      "CatalogData",
+      "ShoppingApp"
+    ]
+  }
+]
