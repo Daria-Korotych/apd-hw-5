@@ -18,11 +18,15 @@ public struct Cart {
     public private(set) var lines: [CartLine] = []
     public init() {}
     public mutating func add(_ product: Product) throws {
-        if let index = lines.firstIndex(where: { $0.product.id == product.id }) {
-            lines[index] = CartLine(product: lines[index].product, quantity: lines[index].quantity + 1)
-        } else {
+        guard !product.id.isEmpty, !product.name.isEmpty, product.priceCents >= 0 else { throw CartError.invalidProduct }
+        guard let index = lines.firstIndex(where: { $0.product.id == product.id }) else {
             lines.append(CartLine(product: product, quantity: 1))
+            return
         }
+        guard lines[index].product == product else { throw CartError.invalidProduct }
+        let (quantity, overflow) = lines[index].quantity.addingReportingOverflow(1)
+        if overflow { throw CartError.overflow }
+        lines[index] = CartLine(product: product, quantity: quantity)
     }
     public mutating func remove(id: String) throws {
         guard let index = lines.firstIndex(where: { $0.product.id == id }) else { throw CartError.unknownProduct }
